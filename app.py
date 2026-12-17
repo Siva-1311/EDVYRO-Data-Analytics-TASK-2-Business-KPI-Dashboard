@@ -13,8 +13,8 @@ END_DATE = pd.Timestamp("2026-10-31")
 
 @st.cache_data
 def load_data():
-    customers = pd.read_csv("data/airloop_customers_clean.csv")
-    monthly = pd.read_csv("data/monthly_snapshot.csv")
+    customers = pd.read_csv("airloop_customers_clean.csv")
+    monthly = pd.read_csv("monthly_snapshot.csv")
     customers["signup_date"] = pd.to_datetime(customers["signup_date"], errors="coerce")
     customers["churn_date"] = pd.to_datetime(customers["churn_date"], errors="coerce")
     customers["tenure_band"] = pd.cut(
